@@ -1,0 +1,39 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "智能会议管理系统";
+}
+
+<h2>智能会议管理系统 (IMMS)</h2>
+
+<div>
+    <strong>当前时间：</strong>
+    <span id="currentTime"></span>
+</div>
+
+<script>
+    function updateTime() {
+        var now = new Date();
+        document.getElementById('currentTime').innerText = now.toLocaleString();
+    }
+    setInterval(updateTime, 1000);
+    updateTime();
+</script>
+
+<form method="post">
+    <div>
+        <label><strong>参会人员列表：</strong></label><br />
+        <select asp-for="SelectedAttendees" asp-items="@(new SelectList(Model.Attendees))" multiple="multiple" style="width:300px; height:120px;"></select>
+    </div>
+    <div style="margin-top:15px;">
+        <label><strong>会议议程：</strong></label><br />
+        <textarea rows="4" cols="60" name="agenda"></textarea>
+    </div>
+    <div style="margin-top:15px;">
+        <label><strong>注意事项：</strong></label><br />
+        <textarea rows="3" cols="60" name="notes"></textarea>
+    </div>
+    <div style="margin-top:15px;">
+        <button type="submit">提交</button>
+    </div>
+</form>

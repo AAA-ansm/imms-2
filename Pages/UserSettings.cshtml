@@ -1,0 +1,28 @@
+@page
+@model UserSettingsModel
+@{
+    ViewData["Title"] = "用户设置";
+}
+
+<div class="container">
+    <h2>用户设置</h2>
+    <form method="post">
+        <div class="mb-3">
+            <label class="form-label">机器名\账户名</label>
+            <input class="form-control" readonly value="@Model.UserProfile.MachineUser" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="UserProfile.FullName" class="form-label">姓名</label>
+            <input asp-for="UserProfile.FullName" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="UserProfile.NickName" class="form-label">昵称</label>
+            <input asp-for="UserProfile.NickName" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="UserProfile.PhoneNumber" class="form-label">手机号</label>
+            <input asp-for="UserProfile.PhoneNumber" class="form-control" />
+        </div>
+        <button type="submit" class="btn btn-primary">保存</button>
+    </form>
+</div>

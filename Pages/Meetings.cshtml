@@ -1,0 +1,25 @@
+@page
+@model MeetingsModel
+
+<h2>本周会议信息</h2>
+@if (Model.Meetings.Count == 0)
+{
+    <p>本周暂无会议。</p>
+}
+else
+{
+    <ul class="list-group">
+        @foreach (var meeting in Model.Meetings)
+        {
+            <li class="list-group-item">
+                @{
+                    DateTime? start = DateTime.TryParse(meeting.Start?.DateTime, out var s) ? s : (DateTime?)null;
+                    DateTime? end = DateTime.TryParse(meeting.End?.DateTime, out var e) ? e : (DateTime?)null;
+                }
+                <strong>@meeting.Subject</strong><br />
+                @(start?.ToString("yyyy-MM-dd HH:mm") ?? "") ~ @(end?.ToString("yyyy-MM-dd HH:mm") ?? "")<br />
+                @meeting.Location?.DisplayName
+            </li>
+        }
+    </ul>
+}
