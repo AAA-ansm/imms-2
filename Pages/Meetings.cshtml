@@ -1,25 +1,229 @@
-@page
+﻿@page
 @model MeetingsModel
+@{
+    ViewData["Title"] = "会议详情";
+}
 
-<h2>���ܻ�����Ϣ</h2>
-@if (Model.Meetings.Count == 0)
-{
-    <p>�������޻��顣</p>
-}
-else
-{
-    <ul class="list-group">
-        @foreach (var meeting in Model.Meetings)
-        {
-            <li class="list-group-item">
-                @{
-                    DateTime? start = DateTime.TryParse(meeting.Start?.DateTime, out var s) ? s : (DateTime?)null;
-                    DateTime? end = DateTime.TryParse(meeting.End?.DateTime, out var e) ? e : (DateTime?)null;
+<div class="container mt-5">
+    <h1 class="text-light text-center mb-4">会议详情</h1>
+
+    <!-- 固定在网页中央的当前时间提示 -->
+    <div id="currentTimeContainer">
+        <strong class="text-light">当前时间：</strong>
+        <span id="currentTime" class="text-light"></span>
+    </div>
+
+    <!-- 会议信息区域 -->
+    <section class="mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="text-light">会议信息</h2>
+                <form id="meetingForm">
+                    <!-- 会议地点 -->
+                    <div class="mb-3">
+                        <label class="form-label"><strong>会议地点：</strong></label>
+                        <div id="meetingLocation" class="d-flex flex-wrap">
+                            <div class="form-check me-3 mb-2" style="width: 18%;">
+                                <input type="checkbox" id="location1" value="CMIT 庐山会议室" class="form-check-input" onchange="updateSelectedLocations()" checked>
+                                <label for="location1" class="form-check-label">CMIT 庐山会议室</label>
+                            </div>
+                            <div class="form-check me-3 mb-2" style="width: 18%;">
+                                <input type="checkbox" id="location2" value="Teams" class="form-check-input" onchange="updateSelectedLocations()">
+                                <label for="location2" class="form-check-label">Teams</label>
+                            </div>
+                            <div class="form-check me-3 mb-2" style="width: 18%;">
+                                <input type="checkbox" id="location3" value="其余" class="form-check-input" onchange="updateSelectedLocations()">
+                                <label for="location3" class="form-check-label">其余</label>
+                            </div>
+                            <div class="form-check me-3 mb-2" style="width: 18%;">
+                                <input type="checkbox" id="location4" value="会议室 D" class="form-check-input" onchange="updateSelectedLocations()">
+                                <label for="location4" class="form-check-label">会议室 D</label>
+                            </div>
+                            <div class="form-check me-3 mb-2" style="width: 18%;">
+                                <input type="checkbox" id="location5" value="会议室 E" class="form-check-input" onchange="updateSelectedLocations()">
+                                <label for="location5" class="form-check-label">会议室 E</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 会议人员 -->
+                    <div class="mb-3">
+                        <label class="form-label"><strong>会议人员：</strong></label>
+                        <div id="meetingParticipants">
+                            @foreach (var department in Model.ParticipantsByDepartment)
+                            {
+                                <div class="mb-2">
+                                    <strong class="text-light">@department.Key</strong> <!-- 部门名称 -->
+                                    <div class="d-flex flex-wrap">
+                                        @foreach (var participant in department.Value)
+                                        {
+                                            <div class="form-check me-3 mb-2" style="width: 18%;">
+                                                <input type="checkbox" id="participant-@participant" value="@participant" class="form-check-input" onchange="updateSelectedParticipants()">
+                                                <label for="participant-@participant" class="form-check-label">@participant</label>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="meetingTime" class="form-label"><strong>会议时间：</strong></label>
+                        <input type="datetime-local" id="meetingTime" name="MeetingTime" class="form-control" value="@Model.MeetingTime?.ToString("yyyy-MM-ddTHH:mm")" />
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="saveSelections()">保存</button>
+
+                    <script>
+                        async function saveSelections() {
+                            const locationCheckboxes = document.querySelectorAll("#meetingLocation .form-check-input");
+                            const participantCheckboxes = document.querySelectorAll("#meetingParticipants .form-check-input");
+
+                            // 获取选中的会议地点
+                            const selectedLocations = Array.from(locationCheckboxes)
+                                .filter(checkbox => checkbox.checked)
+                                .map(checkbox => checkbox.value);
+
+                            // 获取选中的会议人员
+                            const selectedParticipants = Array.from(participantCheckboxes)
+                                .filter(checkbox => checkbox.checked)
+                                .map(checkbox => checkbox.value);
+
+                            // 构造要发送的数据
+                            const requestData = {
+                                locations: selectedLocations,
+                                participants: selectedParticipants
+                            };
+
+                            try {
+                                // 发送保存请求到服务器
+                                const response = await fetch('/Meetings?handler=SaveSelections', {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify(requestData)
+                                });
+
+                                if (response.ok) {
+                                    showMessage("保存成功！", "success");
+                                } else {
+                                    showMessage("保存失败，请稍后再试！", "error");
+                                }
+                            } catch (error) {
+                                showMessage("保存过程中发生错误，请稍后再试！", "error");
+                            }
+                        }
+
+                        // 显示提示消息
+                        function showMessage(message, type) {
+                            const messageContainer = document.createElement("div");
+                            messageContainer.className = `message ${type}`;
+                            messageContainer.innerText = message;
+
+                            document.body.appendChild(messageContainer);
+
+                            // 3秒后自动移除提示
+                            setTimeout(() => {
+                                messageContainer.remove();
+                            }, 3000);
+                        }
+                    </script>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 会议议程区域 -->
+    <section class="mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="text-light">会议议程</h2>
+                <ul class="agenda-list">
+                    @foreach (var agenda in Model.MeetingAgenda)
+                    {
+                        <li>
+                            <strong>@agenda.Title</strong>
+                            <ul>
+                                @foreach (var subItem in agenda.SubItems)
+                                {
+                                    <li class="agenda-item">
+                                        <span>@subItem</span>
+                                        <input type="checkbox" class="completion-checkbox" data-item="@subItem" onchange="toggleCompletion(this)" />
+                                    </li>
+                                }
+                                @if (agenda.NestedItems.Count > 0)
+                                {
+                                    @foreach (var nested in agenda.NestedItems)
+                                    {
+                                        <li>
+                                            <strong>@nested.Title</strong>
+                                            <ul>
+                                                @foreach (var nestedSubItem in nested.SubItems)
+                                                {
+                                                    <li class="agenda-item">
+                                                        <span>@nestedSubItem</span>
+                                                        <input type="checkbox" class="completion-checkbox" data-item="@nestedSubItem" onchange="toggleCompletion(this)" />
+                                                    </li>
+                                                }
+                                            </ul>
+                                        </li>
+                                    }
+                                }
+                            </ul>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 会议决策区域 -->
+    <section class="mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="text-light">会议决策</h2>
+                @if (Model.MeetingDecisions.Count == 0)
+                {
+                    <p>暂无决策。</p>
                 }
-                <strong>@meeting.Subject</strong><br />
-                @(start?.ToString("yyyy-MM-dd HH:mm") ?? "") ~ @(end?.ToString("yyyy-MM-dd HH:mm") ?? "")<br />
-                @meeting.Location?.DisplayName
-            </li>
-        }
-    </ul>
-}
+                else
+                {
+                    <ul>
+                        @foreach (var decision in Model.MeetingDecisions)
+                        {
+                            <li>@decision</li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- 会议纪要区域 -->
+    <section>
+        <div class="card">
+            <div class="card-body">
+                <h2 class="text-light">会议纪要</h2>
+                @if (string.IsNullOrEmpty(Model.MeetingMinutes))
+                {
+                    <p>暂无会议纪要。</p>
+                }
+                else
+                {
+                    <p>@Model.MeetingMinutes</p>
+                }
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+    // 更新当前时间
+    function updateTime() {
+        const now = new Date();
+        document.getElementById('currentTime').innerText = now.toLocaleString();
+    }
+
+    // 每秒更新一次时间
+    setInterval(updateTime, 1000);
+    updateTime();
+</script>

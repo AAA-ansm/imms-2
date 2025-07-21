@@ -4,7 +4,7 @@ using Microsoft.Graph;
 public class UserSettingsModel : PageModel
 {
     private readonly IConfiguration _configuration;
-    
+
     [BindProperty]
     public UserProfile UserProfile { get; set; } = new();
 
@@ -17,7 +17,7 @@ public class UserSettingsModel : PageModel
     {
         // 获取当前用户信息
         UserProfile.MachineUser = User.Identity?.Name ?? string.Empty;
-        
+
         // 从配置或数据库加载其他信息
         var section = _configuration.GetSection("UserProfile");
         UserProfile.FullName = section["FullName"] ?? string.Empty;

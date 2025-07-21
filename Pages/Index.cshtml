@@ -4,11 +4,38 @@
     ViewData["Title"] = "智能会议管理系统";
 }
 
-<h2>智能会议管理系统 (IMMS)</h2>
+<div class="container mt-5">
+    <!-- 标题 -->
+    <div class="text-center mb-4">
+        <h1 class="display-4 text-light">智能会议管理系统 (IMMS)</h1>
+        <p class="lead text-secondary">高效管理会议，提升协作效率</p>
+    </div>
 
-<div>
-    <strong>当前时间：</strong>
-    <span id="currentTime"></span>
+    <!-- 当前时间 -->
+    <div class="text-center mb-5">
+        <strong>当前时间：</strong>
+        <span id="currentTime" class="text-info"></span>
+    </div>
+
+    <!-- 功能按钮 -->
+    <div class="card">
+        <div class="card-body">
+            <div class="row justify-content-center">
+                <div class="col-md-3 mb-3">
+                    <a class="btn btn-primary btn-lg w-100" href="#">查看既往会议信息</a>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <a class="btn btn-success btn-lg w-100" href="/Meetings">选择会议并开始</a>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <a class="btn btn-info btn-lg w-100" href="#">未来议程规划与管理</a>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <a class="btn btn-secondary btn-lg w-100" href="#">会议纪要</a>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
 <script>
@@ -19,21 +46,3 @@
     setInterval(updateTime, 1000);
     updateTime();
 </script>
-
-<form method="post">
-    <div>
-        <label><strong>参会人员列表：</strong></label><br />
-        <select asp-for="SelectedAttendees" asp-items="@(new SelectList(Model.Attendees))" multiple="multiple" style="width:300px; height:120px;"></select>
-    </div>
-    <div style="margin-top:15px;">
-        <label><strong>会议议程：</strong></label><br />
-        <textarea rows="4" cols="60" name="agenda"></textarea>
-    </div>
-    <div style="margin-top:15px;">
-        <label><strong>注意事项：</strong></label><br />
-        <textarea rows="3" cols="60" name="notes"></textarea>
-    </div>
-    <div style="margin-top:15px;">
-        <button type="submit">提交</button>
-    </div>
-</form>

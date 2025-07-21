@@ -1,4 +1,4 @@
-html {
+﻿html {
   font-size: 14px;
 }
 
@@ -18,5 +18,193 @@ html {
 }
 
 body {
-  margin-bottom: 60px;
+  background: linear-gradient(135deg, #1e1e2f, #2a2a40);
+  color: #e0e0e0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3 {
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* 输入框和下拉框的基础样式 */
+.form-control, .form-select {
+    background: #1e1e2f !important; /* 深色背景 */
+    color: #e0e0e0 !important; /* 浅色文字 */
+    border: 1px solid #3a3a50 !important; /* 边框颜色 */
+    border-radius: 5px !important; /* 圆角 */
+    padding: 10px !important;
+    transition: all 0.3s ease !important; /* 平滑过渡效果 */
+}
+
+/* 聚焦时的动画效果 */
+    .form-control:focus, .form-select:focus {
+        border-color: #4e8ef7 !important; /* 聚焦时的边框颜色 */
+        box-shadow: 0 0 8px rgba(78, 142, 247, 0.8) !important; /* 外发光效果 */
+        outline: none !important; /* 去掉默认的聚焦边框 */
+        background: linear-gradient(135deg, #2a2a40, #1e1e2f) !important; /* 渐变背景 */
+        animation: focus-glow 1s infinite !important;
+    }
+
+/* 下拉框选中时的高亮效果 */
+    .form-select option:checked {
+        background: linear-gradient(135deg, #4e8ef7, #1c6dd0) !important; /* 渐变高亮 */
+        color: #ffffff !important; /* 高亮文字颜色 */
+    }
+
+/* 鼠标悬停时的效果 */
+    .form-control:hover, .form-select:hover {
+        border-color: #4e8ef7 !important; /* 悬停时的边框颜色 */
+    }
+
+/* 按钮样式 */
+.btn {
+    background: linear-gradient(135deg, #4e8ef7, #1c6dd0);
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+    .btn:hover {
+        background: linear-gradient(135deg, #1c6dd0, #4e8ef7) !important;
+        transform: scale(1.05) !important;
+    }
+
+.card {
+  background: linear-gradient(135deg, #2a2a40, #1e1e2f);
+  border: 1px solid #3a3a50;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+footer {
+  background: #1e1e2f;
+  color: #e0e0e0;
+  text-align: center;
+  padding: 10px 0;
+  border-top: 1px solid #3a3a50;
+}
+
+/* 自定义议程列表样式 */
+ul.agenda-list {
+    list-style: none; /* 移除默认的项目符号 */
+    padding: 0;
+    margin: 0;
+}
+
+ul.agenda-list li {
+    position: relative;
+    padding-left: 30px; /* 为图标留出空间 */
+    margin-bottom: 10px;
+    background: transparent;
+    transition: all 0.3s ease; /* 平滑过渡效果 */
+}
+
+/* 使用伪元素添加自定义图标 */
+ul.agenda-list li::before {
+    content: "🚀"; /* 替换为你想要的符号，例如火箭 */
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: #4e8ef7; /* 图标颜色 */
+}
+
+/* Hover 效果：渐变背景和轻微上移 */
+ul.agenda-list li:hover {
+    background: linear-gradient(135deg, #2a2a40, #1e1e2f);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.agenda-item {
+    display: flex;
+    justify-content: space-between; /* 使内容和复选框分开 */
+    align-items: center; /* 垂直居中 */
+}
+
+.completion-checkbox {
+    margin-left: auto; /* 将复选框靠右对齐 */
+}
+
+@keyframes focus-glow {
+    0% {
+        box-shadow: 0 0 5px rgba(78, 142, 247, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 10px rgba(78, 142, 247, 0.8);
+    }
+    100% {
+        box-shadow: 0 0 5px rgba(78, 142, 247, 0.5);
+    }
+}
+
+#currentTimeContainer {
+    position: fixed;
+    top: 50%; /* 保持垂直居中 */
+    right: 20px; /* 挪到页面右侧 */
+    transform: translateY(-50%); /* 垂直居中调整 */
+    background-color: rgba(255, 69, 0, 0.8); /* 更加醒目的橙红色背景 */
+    padding: 10px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    z-index: 1000; /* 确保在最上层 */
+    color: #ffffff; /* 白色文字 */
+    font-weight: bold; /* 加粗文字 */
+    font-size: 12px; /* 更大的字体 */
+}
+
+.message {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    z-index: 1000;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 0.5s ease, fadeOut 0.5s ease 2.5s;
+}
+
+.message.success {
+    background-color: #4caf50; /* 成功提示的绿色背景 */
+    color: #ffffff;
+}
+
+.message.error {
+    background-color: #f44336; /* 错误提示的红色背景 */
+    color: #ffffff;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
 }

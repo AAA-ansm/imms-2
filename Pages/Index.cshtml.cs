@@ -15,17 +15,5 @@ public class IndexModel : PageModel
         _configuration = configuration;
     }
 
-    public void OnGet()
-    {
-        string connStr = _configuration.GetConnectionString("IMMS");
-        using var conn = new MySqlConnection(connStr);
-        conn.Open();
-        string sql = "SELECT 姓名 FROM 人员信息 WHERE 部门 IN ('研发', '总经理')";
-        using var cmd = new MySqlCommand(sql, conn);
-        using var reader = cmd.ExecuteReader();
-        while (reader.Read())
-        {
-            Attendees.Add(reader.GetString("姓名"));
-        }
-    }
+
 }
